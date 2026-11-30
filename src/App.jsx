@@ -828,6 +828,18 @@ export default function App() {
     );
   }
 
+  const [aiText, setAiText] = useState("");
+
+  const handleAiSummary = async () => {
+    const key = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!key) {
+      setAiText("key not set - add key in .env to enable AI summary");
+      return;
+    }
+    // ... call Gemini here only if key exists
+    setAiText("AI summary would load here with a valid key");
+  };
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -884,6 +896,8 @@ export default function App() {
             >
               {listening ? <MicOff size={57} /> : <Mic size={57} />}
             </button>
+            <button onClick={handleAiSummary}>AI Summary</button>
+            {aiText && <p>{aiText}</p>}
             <h3>{listening ? "Listening... keep speaking" : t.speak}</h3>
             <p className="muted">{t.press}</p>
             {listening && (
