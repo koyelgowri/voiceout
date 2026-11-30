@@ -498,10 +498,14 @@ export default function App() {
   const underpaid = draft ? draft.received < fairPay : false;
 
   useEffect(() => {
-    localStorage.setItem("vo-history", JSON.stringify(history));
+    try {
+      localStorage.setItem("vo-history", JSON.stringify(history));
+    } catch {}
   }, [history]);
   useEffect(() => {
-    if (profile) localStorage.setItem("vo-profile", JSON.stringify(profile));
+    try {
+      if (profile) localStorage.setItem("vo-profile", JSON.stringify(profile));
+    } catch {}
   }, [profile]);
 
   // Voice recognition is started separately for each prompt.
