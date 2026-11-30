@@ -473,6 +473,17 @@ export default function App() {
   const [showScript, setShowScript] = useState(false);
   const [showLetter, setShowLetter] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [aiText, setAiText] = useState("");
+
+  const handleAiSummary = async () => {
+    const key = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!key) {
+      setAiText("key not set - add key in .env to enable AI summary");
+      return;
+    }
+    // ... call Gemini here only if key exists
+    setAiText("AI summary would load here with a valid key");
+  };
 
   const recognitionRef = useRef(null);
   const listeningRef = useRef(false);
@@ -827,18 +838,6 @@ export default function App() {
       </div>
     );
   }
-
-  const [aiText, setAiText] = useState("");
-
-  const handleAiSummary = async () => {
-    const key = import.meta.env.VITE_GEMINI_API_KEY;
-    if (!key) {
-      setAiText("key not set - add key in .env to enable AI summary");
-      return;
-    }
-    // ... call Gemini here only if key exists
-    setAiText("AI summary would load here with a valid key");
-  };
 
   return (
     <div className="app-shell">
